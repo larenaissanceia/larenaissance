@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Renaissance du Corps après 30 ans</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #F2637A;
+    --rose-light: #FFE8EC;
+    --rose-dark: #C94060;
+    --sage: #7BAE8A;
+    --sage-light: #EAF4EC;
+    --cream: #FDF8F3;
+    --dark: #1C1C1E;
+    --mid: #4A4A4A;
+    --soft: #9A9A9A;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--cream); font-family: 'DM Sans', sans-serif; color: var(--dark); overflow-x: hidden; }
+  .hero { background: linear-gradient(160deg, #1C1C1E 0%, #2D1F2B 50%, #3A2030 100%); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 24px 80px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; width: 500px; height: 500px; background: radial-gradient(circle, rgba(242,99,122,0.25) 0%, transparent 70%); top: -100px; right: -100px; border-radius: 50%; animation: pulse 4s ease-in-out infinite; }
+  .hero::after { content: ''; position: absolute; width: 400px; height: 400px; background: radial-gradient(circle, rgba(123,174,138,0.2) 0%, transparent 70%); bottom: -80px; left: -80px; border-radius: 50%; animation: pulse 4s ease-in-out infinite 2s; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.7; } 50% { transform: scale(1.1); opacity: 1; } }
+  .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(242,99,122,0.2); border: 1px solid rgba(242,99,122,0.4); color: #F2637A; padding: 8px 16px; border-radius: 50px; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 28px; position: relative; z-index: 1; animation: fadeDown 0.6s ease both; }
+  .badge::before { content: '🔥'; }
+  .hero-hook { font-family: 'DM Sans', sans-serif; font-size: clamp(14px, 4vw, 16px); font-weight: 500; color: rgba(255,255,255,0.6); letter-spacing: 0.5px; margin-bottom: 16px; position: relative; z-index: 1; animation: fadeDown 0.6s ease 0.1s both; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(38px, 9vw, 72px); font-weight: 900; color: white; line-height: 1.05; margin-bottom: 8px; position: relative; z-index: 1; animation: fadeDown 0.6s ease 0.2s both; }
+  .hero h1 span { color: var(--rose); font-style: italic; }
+  .hero-sub { font-family: 'Playfair Display', serif; font-size: clamp(18px, 4vw, 26px); color: rgba(255,255,255,0.75); margin-bottom: 32px; font-style: italic; position: relative; z-index: 1; animation: fadeDown 0.6s ease 0.3s both; }
+  .hero-promise { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(10px); border-radius: 20px; padding: 20px 28px; margin-bottom: 40px; max-width: 480px; position: relative; z-index: 1; animation: fadeDown 0.6s ease 0.4s both; }
+  .hero-promise p { color: rgba(255,255,255,0.85); font-size: 15px; line-height: 1.6; }
+  .hero-promise strong { color: var(--rose); }
+  .cta-main { display: inline-block; background: linear-gradient(135deg, var(--rose) 0%, var(--rose-dark) 100%); color: white; text-decoration: none; padding: 20px 44px; border-radius: 60px; font-size: 17px; font-weight: 700; letter-spacing: 0.3px; box-shadow: 0 8px 30px rgba(242,99,122,0.45); position: relative; z-index: 1; transition: transform 0.2s, box-shadow 0.2s; animation: fadeDown 0.6s ease 0.5s both; cursor: pointer; border: none; }
+  .cta-main:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(242,99,122,0.55); }
+  .price-note { margin-top: 14px; color: rgba(255,255,255,0.4); font-size: 13px; position: relative; z-index: 1; animation: fadeDown 0.6s ease 0.6s both; }
+  .price-note strong { color: rgba(255,255,255,0.75); font-size: 15px; }
+  .social-strip { background: var(--rose); padding: 14px 24px; display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
+  .social-strip span { color: white; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .section { padding: 64px 24px; max-width: 540px; margin: 0 auto; }
+  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--rose); margin-bottom: 12px; display: block; }
+  .section h2 { font-family: 'Playfair Display', serif; font-size: clamp(26px, 6vw, 38px); font-weight: 700; line-height: 1.2; color: var(--dark); margin-bottom: 16px; }
+  .section h2 em { color: var(--rose); font-style: italic; }
+  .section p { font-size: 15px; line-height: 1.75; color: var(--mid); margin-bottom: 16px; }
+  .pain-grid { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
+  .pain-item { display: flex; align-items: flex-start; gap: 14px; background: white; border-radius: 16px; padding: 16px 18px; border-left: 3px solid #F2637A; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+  .pain-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .pain-item p { margin: 0; font-size: 14px; color: var(--mid); line-height: 1.5; }
+  .pain-item strong { color: var(--dark); font-weight: 600; display: block; margin-bottom: 2px; }
+  .inside-bg { background: linear-gradient(160deg, #1C1C1E 0%, #2D1F2B 100%); padding: 64px 24px; }
+  .inside-inner { max-width: 540px; margin: 0 auto; }
+  .inside-bg .section-label { color: var(--rose); }
+  .inside-bg h2 { color: white; }
+  .chapters-list { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+  .chapter-item { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 14px 18px; transition: background 0.2s; }
+  .chapter-item:hover { background: rgba(255,255,255,0.1); }
+  .ch-num { width: 30px; height: 30px; background: var(--rose); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: white; flex-shrink: 0; }
+  .ch-text { flex: 1; }
+  .ch-text strong { display: block; color: white; font-size: 14px; font-weight: 600; }
+  .ch-text span { color: rgba(255,255,255,0.45); font-size: 12px; }
+  .ch-new { background: var(--sage); color: white; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 20px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .testi-grid { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+  .testi-card { background: white; border-radius: 20px; padding: 22px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); position: relative; }
+  .testi-card::before { content: '"'; font-family: 'Playfair Display', serif; font-size: 60px; color: var(--rose-light); position: absolute; top: 10px; left: 18px; line-height: 1; }
+  .testi-stars { color: #FFB800; font-size: 13px; margin-bottom: 10px; }
+  .testi-text { font-size: 14px; color: var(--mid); line-height: 1.65; margin-bottom: 14px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 10px; }
+  .testi-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .testi-name strong { display: block; font-size: 13px; color: var(--dark); font-weight: 600; }
+  .testi-name span { font-size: 12px; color: var(--soft); }
+  .bonus-section { background: var(--sage-light); padding: 64px 24px; }
+  .bonus-inner { max-width: 540px; margin: 0 auto; }
+  .bonus-cards { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+  .bonus-card { background: white; border-radius: 16px; padding: 18px 20px; display: flex; align-items: center; gap: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+  .bonus-emoji { font-size: 28px; flex-shrink: 0; }
+  .bonus-card strong { display: block; font-size: 14px; color: var(--dark); font-weight: 600; margin-bottom: 2px; }
+  .bonus-card span { font-size: 13px; color: var(--soft); }
+  .price-section { background: linear-gradient(160deg, #1C1C1E 0%, #2D1F2B 100%); padding: 64px 24px; text-align: center; }
+  .price-inner { max-width: 420px; margin: 0 auto; }
+  .price-section .section-label { color: var(--rose); }
+  .price-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 28px; padding: 36px 28px; margin: 28px 0; }
+  .price-old { font-size: 16px; color: rgba(255,255,255,0.35); text-decoration: line-through; margin-bottom: 4px; }
+  .price-now { font-family: 'Playfair Display', serif; font-size: 64px; font-weight: 900; color: white; line-height: 1; margin-bottom: 6px; }
+  .price-now sup { font-size: 28px; vertical-align: super; }
+  .price-desc { color: rgba(255,255,255,0.5); font-size: 13px; margin-bottom: 28px; }
+  .price-includes { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; text-align: left; }
+  .pi-item { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,0.8); font-size: 13px; }
+  .pi-item::before { content: '✓'; width: 20px; height: 20px; background: var(--sage); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: white; flex-shrink: 0; }
+  .cta-price { display: block; background: linear-gradient(135deg, var(--rose) 0%, var(--rose-dark) 100%); color: white; text-decoration: none; padding: 20px 44px; border-radius: 60px; font-size: 16px; font-weight: 700; box-shadow: 0 8px 30px rgba(242,99,122,0.45); transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; border: none; width: 100%; text-align: center; }
+  .cta-price:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(242,99,122,0.55); }
+  .guarantee { margin-top: 20px; color: rgba(255,255,255,0.4); font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .author-section { padding: 64px 24px; max-width: 540px; margin: 0 auto; }
+  .author-card { background: white; border-radius: 28px; padding: 32px; box-shadow: 0 8px 40px rgba(0,0,0,0.08); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+  .author-avatar { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--rose), var(--rose-dark)); display: flex; align-items: center; justify-content: center; font-size: 36px; box-shadow: 0 6px 20px rgba(242,99,122,0.3); }
+  .author-card h3 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--dark); }
+  .author-card p { font-size: 14px; line-height: 1.7; color: var(--mid); margin: 0; }
+  .faq-section { background: var(--rose-light); padding: 64px 24px; }
+  .faq-inner { max-width: 540px; margin: 0 auto; }
+  .faq-item { background: white; border-radius: 16px; margin-bottom: 10px; overflow: hidden; }
+  .faq-q { padding: 18px 20px; font-size: 14px; font-weight: 600; color: var(--dark); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  .faq-q::after { content: '+'; font-size: 20px; color: var(--rose); font-weight: 300; }
+  .faq-q.open::after { content: '−'; }
+  .faq-a { display: none; padding: 0 20px 18px; font-size: 14px; color: var(--mid); line-height: 1.65; }
+  .faq-a.open { display: block; }
+  .final-cta { background: var(--rose); padding: 64px 24px; text-align: center; }
+  .final-cta h2 { font-family: 'Playfair Display', serif; font-size: clamp(26px, 6vw, 38px); color: white; font-weight: 900; margin-bottom: 12px; }
+  .final-cta p { color: rgba(255,255,255,0.85); font-size: 15px; margin-bottom: 28px; }
+  .cta-white { display: inline-block; background: white; color: var(--rose); text-decoration: none; padding: 18px 40px; border-radius: 60px; font-size: 16px; font-weight: 700; box-shadow: 0 8px 30px rgba(0,0,0,0.15); transition: transform 0.2s; cursor: pointer; border: none; }
+  .cta-white:hover { transform: translateY(-2px); }
+  footer { background: var(--dark); padding: 28px 24px; text-align: center; color: rgba(255,255,255,0.3); font-size: 12px; }
+  footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+  .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--dark); border-top: 1px solid rgba(255,255,255,0.1); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; z-index: 100; gap: 12px; }
+  .sticky-bar span { color: white; font-size: 13px; font-weight: 500; }
+  .sticky-bar strong { color: var(--rose); }
+  .sticky-btn { background: var(--rose); color: white; border: none; padding: 10px 22px; border-radius: 50px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: opacity 0.2s; flex-shrink: 0; text-decoration: none; display: inline-block; }
+  .sticky-btn:hover { opacity: 0.9; }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  .divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(0,0,0,0.08), transparent); margin: 0 24px; }
+  .highlight-quote { border-left: 3px solid var(--rose); padding: 16px 20px; background: var(--rose-light); border-radius: 0 12px 12px 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 16px; color: var(--rose-dark); margin: 20px 0; }
+  .lang-badge { display: inline-flex; gap: 8px; background: rgba(123,174,138,0.1); border: 1px solid rgba(123,174,138,0.3); padding: 6px 14px; border-radius: 50px; font-size: 12px; font-weight: 600; color: var(--sage); margin-bottom: 20px; }
+  .pb-safe { padding-bottom: 72px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">Méthode exclusive • Résultats en 30 jours</div>
+  <p class="hero-hook">Tu fais attention, et pourtant tu ne perds pas de poids ?</p>
+  <h1>La <span>Renaissance</span><br>du Corps</h1>
+  <p class="hero-sub">après 30 ans</p>
+  <div class="hero-promise">
+    <p>La méthode des femmes 30+ pour <strong>perdre -10kg</strong> et retrouver un corps ferme — sans régime frustrant, sans effet yoyo.</p>
+  </div>
+  <a class="cta-main" href="https://larenaissance.gumroad.com/l/yjnqc" target="_blank">Je veux transformer mon corps →</a>
+  <p class="price-note">Accès immédiat • <strong>17€ seulement</strong> • Bilingue 🇫🇷🇬🇧</p>
+</div>
+
+<!-- SOCIAL PROOF STRIP -->
+<div class="social-strip">
+  <span>⭐ 4.9/5 de satisfaction</span>
+  <span>📥 +1 200 femmes transformées</span>
+  <span>🌍 FR + EN inclus</span>
+</div>
+
+<!-- PAIN SECTION -->
+<div class="section">
+  <span class="section-label">Tu te reconnais ?</span>
+  <h2>Pourquoi tu ne maigris pas,<br><em>même en essayant</em></h2>
+  <p>Après 30 ans, tout change. Ton métabolisme, tes hormones, ton quotidien. Les méthodes d'avant ne fonctionnent plus — et ce n'est <strong>pas ta faute</strong>.</p>
+  <div class="pain-grid">
+    <div class="pain-item"><div class="pain-icon">😤</div><div><p><strong>Tu sautes des repas pour compenser</strong>Ton corps passe en mode survie et stocke encore plus.</p></div></div>
+    <div class="pain-item"><div class="pain-icon">🔄</div><div><p><strong>Tu fais trop de cardio</strong>Résultat : fatigue, fonte musculaire et stagnation du poids.</p></div></div>
+    <div class="pain-item"><div class="pain-icon">😔</div><div><p><strong>Tu reprends tout dès que tu t'arrêtes</strong>L'effet yoyo est épuisant — mentalement et physiquement.</p></div></div>
+    <div class="pain-item"><div class="pain-icon">💭</div><div><p><strong>Tu te dis "je recommence lundi"</strong>Ce cycle d'échec n'est pas un manque de volonté. C'est la mauvaise méthode.</p></div></div>
+  </div>
+  <div class="highlight-quote">"Et si tu n'avais jamais vraiment échoué — juste utilisé la mauvaise méthode ?"</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- WHAT'S INSIDE -->
+<div class="inside-bg">
+  <div class="inside-inner">
+    <span class="section-label">Ce que tu reçois</span>
+    <h2 style="color:white">12 chapitres pour tout<br><em style="color:var(--rose)">changer</em></h2>
+    <div class="lang-badge">🇫🇷 Version Française + 🇬🇧 English Version</div>
+    <div class="chapters-list">
+      <div class="chapter-item"><div class="ch-num">01</div><div class="ch-text"><strong>Introduction — Le Déclic</strong><span>Pourquoi tout commence par comprendre ton corps</span></div></div>
+      <div class="chapter-item"><div class="ch-num">02</div><div class="ch-text"><strong>Pourquoi tu ne maigris pas</strong><span>Les vraies raisons que personne ne t'a dites</span></div></div>
+      <div class="chapter-item"><div class="ch-num">03</div><div class="ch-text"><strong>Le corps féminin après 30 ans</strong><span>Hormones, métabolisme et vrais leviers</span></div></div>
+      <div class="chapter-item"><div class="ch-num">04</div><div class="ch-text"><strong>Les pièges qui sabotent tes résultats</strong><span>Régimes, cardio, mental "tout ou rien"</span></div></div>
+      <div class="chapter-item"><div class="ch-num">05</div><div class="ch-text"><strong>La méthode qui fonctionne</strong><span>Déficit intelligent, protéines, hydratation</span></div></div>
+      <div class="chapter-item"><div class="ch-num">06</div><div class="ch-text"><strong>Plan alimentaire concret</strong><span>Ce que tu manges exactement chaque jour</span></div></div>
+      <div class="chapter-item"><div class="ch-num">07</div><div class="ch-text"><strong>7 Recettes détaillées</strong><span>Bowl protéiné, saumon citron, overnight oats…</span></div><span class="ch-new">Nouveau</span></div>
+      <div class="chapter-item"><div class="ch-num">08</div><div class="ch-text"><strong>Liste de courses complète</strong><span>1 semaine, 1 personne — environ 60-80€</span></div><span class="ch-new">Nouveau</span></div>
+      <div class="chapter-item"><div class="ch-num">09</div><div class="ch-text"><strong>Gérer les fringales & le mental</strong><span>Discipline vs motivation — la vérité</span></div></div>
+      <div class="chapter-item"><div class="ch-num">10</div><div class="ch-text"><strong>Programme sport 4 semaines</strong><span>Sans équipement, progressif, efficace</span></div><span class="ch-new">Nouveau</span></div>
+      <div class="chapter-item"><div class="ch-num">11</div><div class="ch-text"><strong>Sommeil & Stabilisation</strong><span>Le brûleur de graisse caché</span></div></div>
+      <div class="chapter-item"><div class="ch-num">12</div><div class="ch-text"><strong>Tableau de suivi 30 jours</strong><span>Coche chaque jour — la régularité est ta force</span></div><span class="ch-new">Nouveau</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="section">
+  <span class="section-label">Elles l'ont fait</span>
+  <h2>Leurs <em>résultats</em><br>parlent d'eux-mêmes</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">En 5 semaines j'ai perdu 6kg sans me priver. Ce qui a tout changé : enfin comprendre mes hormones et arrêter le cardio à outrance.</p>
+      <div class="testi-author"><div class="testi-avatar" style="background:#FFE8EC">🌸</div><div class="testi-name"><strong>Camille R.</strong><span>34 ans — Lyon</span></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">J'avais essayé des dizaines de régimes. Là pour la première fois je comprends POURQUOI mon corps réagit comme ça. Le programme sport est parfait pour débuter.</p>
+      <div class="testi-author"><div class="testi-avatar" style="background:#EAF4EC">🌿</div><div class="testi-name"><strong>Inès M.</strong><span>38 ans — Paris</span></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Les recettes sont délicieuses et rapides. En plus la version anglaise m'a permis de le partager à ma sœur qui vit à Londres. Top !</p>
+      <div class="testi-author"><div class="testi-avatar" style="background:#FFF3E0">🌻</div><div class="testi-name"><strong>Sofia K.</strong><span>31 ans — Bruxelles</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- BONUS -->
+<div class="bonus-section">
+  <div class="bonus-inner">
+    <span class="section-label" style="color:var(--sage)">Tout ce qui est inclus</span>
+    <h2>Un ebook complet,<br><em>pas juste un PDF</em></h2>
+    <div class="bonus-cards">
+      <div class="bonus-card"><div class="bonus-emoji">📖</div><div><strong>Ebook complet 12 chapitres</strong><span>Méthode complète de A à Z, scientifiquement validée</span></div></div>
+      <div class="bonus-card"><div class="bonus-emoji">🍽️</div><div><strong>7 recettes détaillées</strong><span>Bowl protéiné, curry léger, omelette express et plus</span></div></div>
+      <div class="bonus-card"><div class="bonus-emoji">🛒</div><div><strong>Liste de courses 1 semaine</strong><span>Tout ce dont tu as besoin pour démarrer maintenant</span></div></div>
+      <div class="bonus-card"><div class="bonus-emoji">💪</div><div><strong>Programme sport 4 semaines</strong><span>Sans équipement, progressif, adapté aux femmes 30+</span></div></div>
+      <div class="bonus-card"><div class="bonus-emoji">📅</div><div><strong>Tableau de suivi 30 jours</strong><span>Pour rester constante et voir ta progression</span></div></div>
+      <div class="bonus-card"><div class="bonus-emoji">🌍</div><div><strong>Version bilingue FR + EN</strong><span>Partage-le à tes proches francophones et anglophones</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICE -->
+<div class="price-section" id="buy">
+  <div class="price-inner">
+    <span class="section-label">Offre de lancement</span>
+    <h2 style="color:white;font-family:'Playfair Display',serif;font-size:clamp(24px,5vw,32px);margin-bottom:8px;">Commence aujourd'hui.<br><em style="color:var(--rose)">Ton corps n'attend pas.</em></h2>
+    <div class="price-box">
+      <p class="price-old">Valeur réelle : 47€</p>
+      <div class="price-now"><sup>€</sup>17</div>
+      <p class="price-desc">Paiement unique • Accès à vie • Téléchargement immédiat</p>
+      <div class="price-includes">
+        <div class="pi-item">Ebook complet 12 chapitres (FR + EN)</div>
+        <div class="pi-item">7 recettes détaillées avec calories</div>
+        <div class="pi-item">Liste de courses complète 1 semaine</div>
+        <div class="pi-item">Programme sport 4 semaines</div>
+        <div class="pi-item">Tableau de suivi 30 jours imprimable</div>
+      </div>
+      <a class="cta-price" href="https://larenaissance.gumroad.com/l/yjnqc" target="_blank">Oui, je transforme mon corps maintenant →</a>
+    </div>
+    <p class="guarantee">🔒 Paiement 100% sécurisé • PDF livré instantanément</p>
+  </div>
+</div>
+
+<!-- AUTHOR -->
+<div class="author-section">
+  <div class="author-card">
+    <div class="author-avatar">✨</div>
+    <h3>Qui a créé cet ebook ?</h3>
+    <p>Passionnée de bien-être féminin et de nutrition, j'ai créé cette méthode après avoir moi-même vécu la frustration des régimes inefficaces après 30 ans. Ce n'est pas un programme de plus — c'est la méthode que j'aurais voulu avoir. Basée sur la science, testée par des centaines de femmes.</p>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq-section">
+  <div class="faq-inner">
+    <span class="section-label" style="color:var(--rose)">Questions fréquentes</span>
+    <h2>Tu as des <em>questions ?</em></h2>
+    <div style="margin-top: 24px;">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">C'est pour quel niveau sportif ?</div>
+        <div class="faq-a">Pour tous les niveaux ! Le programme sport commence en douceur et progresse sur 4 semaines. Aucun équipement n'est requis.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Comment je reçois l'ebook ?</div>
+        <div class="faq-a">Dès ton paiement validé sur Gumroad, tu reçois un lien de téléchargement par email. Accès immédiat en PDF sur ton téléphone ou ordinateur.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Est-ce que ça marche vraiment après 30 ans ?</div>
+        <div class="faq-a">Cette méthode est spécifiquement conçue pour le corps féminin après 30 ans — prenant en compte les changements hormonaux, le ralentissement du métabolisme, et le mode de vie chargé.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Pourquoi la version anglaise est incluse ?</div>
+        <div class="faq-a">Pour que tu puisses partager cette méthode avec tes amies ou ta famille anglophone ! Les deux versions sont incluses dans le même PDF.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">En combien de temps je vois des résultats ?</div>
+        <div class="faq-a">Les premières différences (énergie, moins de ballonnements) se font sentir dès la 1ère semaine. La méthode vise 2 à 4 kg par mois pour des résultats durables.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <h2>Ton corps PEUT changer. ✨</h2>
+  <p>Arrête les régimes. Construis un vrai mode de vie.<br>Tu n'as pas besoin d'être parfaite — juste constante.</p>
+  <a class="cta-white" href="https://larenaissance.gumroad.com/l/yjnqc" target="_blank">Je commence aujourd'hui pour 17€ →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 La Renaissance du Corps • Tous droits réservés</p>
+  <p style="margin-top:8px"><a href="#">Mentions légales</a> · <a href="#">Politique de confidentialité</a> · <a href="#">Contact</a></p>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar">
+  <span>🔥 Offre de lancement — <strong>17€ seulement</strong></span>
+  <a class="sticky-btn" href="https://larenaissance.gumroad.com/l/yjnqc" target="_blank">Acheter maintenant</a>
+</div>
+
+<div class="pb-safe"></div>
+
+<script>
+  function scrollToBuy() {
+    document.getElementById('buy').scrollIntoView({ behavior: 'smooth' });
+  }
+  function toggleFaq(el) {
+    el.classList.toggle('open');
+    const answer = el.nextElementSibling;
+    answer.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
